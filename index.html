@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="style.css" />
     <script>
       //fija el tema antes de pintar para que no parpadee
-      document.documentElement.dataset.theme =
-        localStorage.getItem("idml_theme") || "dark";
+      document.documentElement.dataset.tema =
+        localStorage.getItem("tema_idml") || "oscuro";
     </script>
   </head>
   <body>
@@ -18,6 +18,7 @@
       <h1 class="brand">Maque<span>Tab</span></h1>
       <p>Edita tus archivos IDML sin InDesign</p>
       <button id="btnAbrir" type="button">Abrir un archivo IDML</button>
+      <button id="botonTema" type="button">Cambiar tema</button>
       <input type="file" id="meterArchivo" accept=".idml" hidden />
     </section>
 

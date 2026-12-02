@@ -1,3 +1,65 @@
+/*Importacion de funtes*/
+@font-face {
+  font-family: "Libre Franklin";
+  src: url(fonts/LibreFranklin-Variable.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url(fonts/LibreCaslonText-Italic.woff2) format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+/*Colores de los temas claro y oscuro*/
+:root {
+  /* Tema oscuro por defeccto */
+  --tinta: #ececf0; /* textos */
+  --tinta2: #c7c7d0;
+  --mut: #9a9aa6;
+  --papel: #1b1b1f;
+  --base: #111114; /* fondos */
+  --panel2: #2a2a31;
+  --panel: #222228;
+  --linea: #33333b;
+  --linea2: #44444e; /* bordes */
+  --cyan: #0af; /* acentos */
+  --mag: #e06;
+  --sombra: 0 4px 18px #0006;
+  --sans: "Libre Franklin", system-ui, sans-serif;
+  --serif: "Libre Caslon Text", Georgia, serif;
+  --r: 8px; /* radio de bordes */
+}
+:root[data-tema="claro"] {
+  /* tema CLARO. Mismas variables, otros valores */
+  --tinta: #1b1b1f;
+  --tinta2: #35353d;
+  --mut: #5d5d69;
+  --papel: #ffffff;
+  --base: #e9e9ee;
+  --panel: #f4f4f7;
+  --panel2: #ebebf0;
+  --linea: #d4d4dc;
+  --linea2: #bdbdc8;
+  --cyan: #0077c2;
+  --mag: #c4004d;
+  --sombra: 0 4px 18px #0002;
+}
+
+/*establecemos los colores a sus respectivas partes*/
+
+body {
+  background: var(--base);
+  color: var(--tinta);
+  font: 400 15px/1.5 var(--sans);
+}
+#contenidoDocumento,
+#edtitorMaquetacion {
+  background: var(--panel);
+  border-color: var(--linea);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
