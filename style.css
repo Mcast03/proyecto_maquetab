@@ -1,0 +1,79 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden; /*De esta forma la pagina no tiene scroll sino los paneles*/
+}
+
+#app {
+  display: grid;
+  height: 100vh;
+  height: 100dvh; /*De esta forma tiene cuenta la barra del navegador movil*/
+  grid-template-rows: auto auto auto auto 1fr auto; /*el cuerpo (1fr) se lleva el espacion sobrante*/
+}
+
+/*Se establece que fila va a ocupar cada elemento*/
+#app[hidden] {
+  display: none;
+}
+#barraMenu {
+  grid-row: 1;
+}
+#barraHerramientas {
+  grid-row: 2;
+}
+#barraControl {
+  grid-row: 3;
+}
+#barraBusqueda {
+  grid-row: 4;
+}
+#body {
+  grid-row: 5;
+}
+#estado {
+  grid-row: 6;
+}
+
+#body {
+  display: grid;
+  grid-template-columns: 240px 1fr 280px; /*establece el tamaño de las columnas. izq, centro, drch*/
+  min-height: 0; /*permite que los hijos puedan hacer scroll*/
+}
+
+#contenidoDocumento,
+#edtitorMaquetacion {
+  overflow: auto;
+  min-height: 0;
+}
+
+#maquetacion {
+  position: relative;
+  overflow: auto;
+  min-height: 0;
+}
+
+@media (max-width: 1000px) {
+  #body {
+    grid-template-columns: 200px 1fr;
+  }
+  #edtitorMaquetacion {
+    /*Es lo que va a permitir que el editor se vuelva una ventana flotante*/
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  /*establece que se usara dedos en vez de raton*/
+  button,
+  .di,
+  select,
+  input {
+    min-height: 44px; /*el tamaño minimo recomendado para tocar*/
+  }
+}
