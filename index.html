@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MaqueTab</title>
+    <meta name="theme-color" content="#111114" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      //fija el tema antes de pintar para que no parpadee
+      document.documentElement.dataset.theme =
+        localStorage.getItem("idml_theme") || "dark";
+    </script>
+  </head>
+  <body>
+    <section id="welcome">
+      <h1 class="brand">Maque<span>Tab</span></h1>
+      <p>Edita tus archivos IDML sin InDesign</p>
+      <button id="btnAbrir" type="button">Abrir un archivo IDML</button>
+      <input type="file" id="meterArchivo" accept=".idml" hidden />
+    </section>
+
+    <div id="app" hidden>
+      <header id="barraMenu"></header>
+      <!--Menu de la app (Archivo, Editar, Maquetacion,...)-->
+      <div id="barraHerramientas"></div>
+      <!--Barra de edicion de parrafo y caracteres-->
+      <div id="barraControl"></div>
+      <!--Panel de control-->
+      <div id="barraBusqueda" hidden></div>
+      <!--Buscador (Ctrl + F)-->
+      <div id="body">
+        <aside id="contenidoDocumento"></aside>
+        <!--Barra que contiene las paginas, el editor de contenido y los estilos-->
+        <main id="maquetacion">
+          <!--Zona en la que aparece la maquetacion o el texto a editar-->
+          <div id="editorTexto"></div>
+          <!--Zona de edicion solo texto-->
+          <div id="edtitorMaquetacion" hidden></div>
+          <!--Zona de edicion de maquetacion-->
+        </main>
+        <aside id="inspector"></aside>
+        <!--El inspector de propiedades-->
+      </div>
+      <footer id="estado"></footer>
+      <!--Zona que muestra los errores y fallos del documento-->
+    </div>
+
+    <div id="scrim" hidden><div id="sheet"></div></div>
+    <!--Panel de edicion flotante-->
+    <div id="toast" role="status" aria-live="polite"></div>
+    <!--Notificaciones temporales-->
+
+    <script src="lib/jszip.min.js"></script>
+    <!--libreria-->
+    <script src="core.js"></script>
+    <!--motor-->
+    <script src="ui.js"></script>
+    <!--interfaz-->
+  </body>
+</html>
