@@ -117,6 +117,60 @@
     return { paginas, frames: marcos };
   }
 
+  //FORMATEAR STORIES
+
+  const noParaStyle = 'ParagraphStyle/$ID/[No paragraph style]';
+  const noCharaStyle = 'CharacterStyle/$ID/[No Character Style]';
+  const obj = String.fromCharCode(0xFFFC); //un objeto cuenta como un solo caracter
+
+  const tamItem = item => item.k === 't' ? item.text.length : 1;
+  const textPlano = p => p.items.map(it => it.k === 't' ? it.text : obj).join('');
+
+  function parsearStory(story){
+    const parrafos = [];
+    const rangEstilosParr = hijos(story.storyEl).filter(element => nomLocal(element) === 'ParagraphStyleRange');
+    for (const rep of rangEstilosParr){
+      const atribParr = atribOff(rep);
+      if (!atribParr.AppliedParagraphStyle) atribParr.AppliedParagraphStyle = noParaStyle;
+      const propsParr = hijos(rep).find( element => nomLocal(element) === 'Properties') || null;
+      const nuevoParrafo = () => ({atribParr: Object.assign({}, atribParr), propsParr, items: [], br: false});
+      let actual = nuevoParrafo();
+
+      const cerrarParr = (atribCaract, propsCaract) =>{ //si encuentra un br cierra un parrafo y abre otro
+        if (!actual.items.length) actual.items.push({ k: 't', atribCaract, propsCaract, text: ''}); //vacio = 1
+        
+        actual.br = true;
+        parrafos.push(actual);
+        actual = nuevoParrafo();
+      };
+      const recorrer = (nodos, atribCaract, propsCaract) => {
+        for (const hij of nodos){
+          if(hij.nodeType !== 1) continue;
+          const nodoHijo = nomLocal(hij);
+          if (nodoHijo === 'Properties') continue;
+          if (nodoHijo === 'Content') actual.items.push({ k: 't', atribCaract, propsCaract, text: hij.textContent });
+          else if (nodoHijo === 'Br') cerrarParr(atribCaract, propsCaract);
+          else if (nodoHijo === 'CharacterStyleRange') {
+            const atribCarHijo = atribOff(hij);
+            if(!atribCarHijo.AppliedCharacterStyle) atribCarHijo.AppliedCharacterStyle = noCharaStyle;
+            recorrer(Array.from(hij.childNodes), atribCarHijo, hijos(hij).find(element => nomLocal(element) === 'Properties') || null);
+          }
+          else actual.items.push({ k: 'x', atribCaract, propsCaract, node: hij})
+        }
+      };
+      recorrer(Array.from(rep.childNodes), {AppliedCharacterStyle: noCharaStyle}, null);
+      if (actual.items.length) parrafos.push(actual);
+    }
+    return parrafos;
+  }
+
+  function registroHist(path, doc){
+    const elemStory = hijos(doc.documentElement).find(element => nomLocal(element) === 'Story');
+    const story = { id: elemStory.getAttribute('Self'), path, doc, elemStory, dirty: false, parrafos: []};
+    story.parrafos = parsearStory(story);
+    return story;
+  }
+
   //FUNCION PRINCIPAL
 
   async function abrirIDML(JSZip, buf) {
@@ -166,6 +220,14 @@
       const r = analizarPliego(doc, i);
       sesion.paginas.push(...r.paginas);
       sesion.frames.push(...r.frames);
+    }
+
+    sesion.stories = [];
+    sesion.byId={};
+    for (const path of sesion.storyPaths){
+      const story = makeStoryRec(path, await leerXML(zip, path));
+      sesion.stories.push(stories);
+      sesion.byId[story.id] = story;
     }
 
     return sesion;  // ← ÚLTIMO: devuelve todo montado
