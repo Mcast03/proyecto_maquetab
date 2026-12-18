@@ -79,11 +79,13 @@
   });
 
   function renderFileList() {
-    const ul = h("ul");
-    S.sess.archivo.forEach((n) => {
-      ul.append(h("li", "", n));
+    const lista = $("#listaArchivos");
+    lista.innerHTML = "";
+
+    [...S.sess.spreadPaths, ...S.sess.storyPaths].forEach(path => {
+      const li = h("li", null, path);
+      lista.appendChild(li);
     });
-    $("#maquetacion").replaceChildren(ul);
   }
 
   document.getElementById("botonTema").addEventListener("click", cambiarTema);
