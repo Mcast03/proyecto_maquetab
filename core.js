@@ -166,8 +166,7 @@
 
   function registroHist(path, doc){
     const elemStory = hijos(doc.documentElement).find(element => nomLocal(element) === 'Story');
-    const story = { id: elemStory.getAttribute('Self'), path, doc, elemStory, dirty: false, parrafos: []};
-    story.parrafos = parsearStory(story);
+    const story = { id: elemStory.getAttribute('Self'), path, doc, storyEl: elemStory, dirty: false, parrafos: []};    story.parrafos = parsearStory(story);
     return story;
   }
 
@@ -179,13 +178,13 @@
     if (!zip.file("designmap.xml"))
       throw new Error("No es un IDML (falta el designmap.xml)");
 
-    // 1. Crear sesion
+    // Crear sesion
     const sesion = {
       zip,
       deleted: new Set(),
     };  // CERRADO aqui
 
-    // 2. Leer designmap y sacar rutas
+    // Leer designmap y sacar rutas
     const parseoADOM = await leerXML(zip, "designmap.xml");
     sesion.designmap = { path: "designmap.xml", doc: parseoADOM, dirty: false };
 
@@ -197,7 +196,7 @@
     sesion.spreadPaths = referencia("Spread");
     sesion.storyPaths = referencia("Story");
 
-    // 3. Tamaño de página
+    // Tamaño de página
     const preferenciasDocumento = hijos(nodoRaiz).find(
       (e) => nomLocal(e) === "DocumentPreference",
     );
@@ -224,9 +223,9 @@
 
     sesion.stories = [];
     sesion.byId={};
-    for (const path of sesion.storyPaths){
-      const story = makeStoryRec(path, await leerXML(zip, path));
-      sesion.stories.push(stories);
+   for (const path of sesion.storyPaths){
+      const story = registroHist(path, await leerXML(zip, path));
+      sesion.stories.push(story);
       sesion.byId[story.id] = story;
     }
 
